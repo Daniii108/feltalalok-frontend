@@ -5,8 +5,12 @@ let csrfToken;
 const errorMessages = new Map([
   ['Invalid username or password.', 'Hibás felhasználónév vagy jelszó.'],
   ['Authentication required. Please log in.', 'A folytatáshoz jelentkezz be.'],
-  ['Administrator access required.', 'Ehhez a művelethez adminisztrátori jogosultság szükséges.'],
   ['Only administrators can change records.', 'Csak az adminisztrátorok módosíthatják a rekordokat.'],
+  ['Administrator access required.', 'Ehhez a művelethez adminisztrátori jogosultság szükséges.'],
+  ['Message is required.', 'Az üzenet megadása kötelező.'],
+  ['Message must not exceed 2000 characters.', 'Az üzenet legfeljebb 2000 karakter lehet.'],
+  ['Invalid message fields.', 'Ellenőrizd az üzenet mezőit.'],
+  ['Unable to send message. Please try again.', 'Az üzenet küldése nem sikerült. Próbáld újra.'],
   ['Invalid or missing CSRF token.', 'A biztonsági ellenőrzés sikertelen. Frissítsd az oldalt, majd próbáld újra.'],
   ['Too many session requests. Try again later.', 'Túl sok kérés érkezett. Próbáld újra később.'],
   ['Too many authentication attempts. Try again later.', 'Túl sok bejelentkezési kísérlet történt. Próbáld újra később.'],
@@ -38,9 +42,10 @@ const statusMessages = {
 };
 
 export class ApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, fields = {}) {
     super(message);
     this.status = status;
+    this.fields = fields;
   }
 }
 
@@ -69,7 +74,11 @@ export async function request(path, { method = 'GET', body, signal } = {}) {
   }
   if (!response.ok) {
     const message = errorMessages.get(data?.message) || statusMessages[response.status] || 'A művelet nem sikerült. Próbáld újra később.';
-    throw new ApiError(message, response.status);
+    const fields = {};
+    for (const field of ['message']) {
+      if (errorMessages.has(data?.errors?.[field])) fields[field] = errorMessages.get(data.errors[field]);
+    }
+    throw new ApiError(message, response.status, fields);
   }
   if (data.csrfToken) csrfToken = data.csrfToken;
   return data;

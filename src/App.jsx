@@ -4,6 +4,7 @@ import AppShell from './components/AppShell';
 import Icon from './components/Icon';
 import HomePage from './components/HomePage';
 import FeedbackDialog from './components/FeedbackDialog';
+import ContactPage from './components/ContactPage';
 import { sections, canAccessSection, canEditSection } from './navigation';
 
 const definitions = {
@@ -146,6 +147,7 @@ export default function App() {
   return <AppShell user={user} checking={checking} data={data} countsReady={dataLoaded} tab={tab} busy={busy} onNavigate={navigate} onLogout={logout}>
       {checking && tab === 'login' ? <p role="status">Bejelentkezés ellenőrzése…</p>
         : !canAccessSection(tab, user) ? <p role="alert">Nincs jogosultságod az oldal megtekintéséhez.</p>
+        : tab === 'contact' ? <ContactPage busy={busy} onBusyChange={setBusy} onError={handleError} onSuccess={setNotice} />
           : tab === 'login' ? <section className="login-card" aria-labelledby="login-title">
         <a className="login-brand" href="/"><Icon name="asterisk" /><span>Feltalálók</span></a>
         <h1 id="login-title">Üdvözlünk újra!</h1><p className="muted login-intro">Jelentkezz be a fiókod használatához.</p>

@@ -4,6 +4,7 @@ export const sections = [
   { key: 'talalmany', title: 'Találmányok', icon: 'lightbulb', group: 'database', collection: 'talalmany' },
   { key: 'crud-kutato', title: 'Kutatók', icon: 'people', group: 'crud', collection: 'kutato', access: 'admin' },
   { key: 'crud-talalmany', title: 'Találmányok', icon: 'lightbulb', group: 'crud', collection: 'talalmany', access: 'admin' },
+  { key: 'contact', title: 'Kapcsolat', icon: 'envelope', group: 'contact' },
   { key: 'login', title: 'Bejelentkezés', icon: 'box-arrow-in-right', group: 'account', access: 'guest' },
 ];
 
