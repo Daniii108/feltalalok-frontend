@@ -5,6 +5,7 @@ let csrfToken;
 const errorMessages = new Map([
   ['Invalid username or password.', 'Hibás felhasználónév vagy jelszó.'],
   ['Authentication required. Please log in.', 'A folytatáshoz jelentkezz be.'],
+  ['Administrator access required.', 'Ehhez a művelethez adminisztrátori jogosultság szükséges.'],
   ['Only administrators can change records.', 'Csak az adminisztrátorok módosíthatják a rekordokat.'],
   ['Invalid or missing CSRF token.', 'A biztonsági ellenőrzés sikertelen. Frissítsd az oldalt, majd próbáld újra.'],
   ['Too many session requests. Try again later.', 'Túl sok kérés érkezett. Próbáld újra később.'],

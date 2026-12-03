@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
-import avatar from '../../theme/assets/images/avatar.png';
 
 export default function ProfileMenu({ user, busy, onLogout }) {
   const [open, setOpen] = useState(false);
@@ -69,7 +68,7 @@ export default function ProfileMenu({ user, busy, onLogout }) {
       aria-haspopup="menu" aria-expanded={open} aria-controls="profile-dropdown"
       disabled={busy} onClick={() => setOpen(!open)} onKeyDown={openFromKeyboard}
     >
-      <img className="profile-image" src={avatar} alt="" />
+      <Icon name="person" className="profile-image" />
       <span className="profile-name">{user.username}</span>
       <Icon name="chevron-down" className="profile-caret" />
     </button>
@@ -83,7 +82,7 @@ export default function ProfileMenu({ user, busy, onLogout }) {
       if (event.target === event.currentTarget) accountDialog.current.close();
     }}>
       <div className="account-dialog-content">
-        <div className="section-heading"><img className="profile-image" src={avatar} alt="" /><div><h2 id="account-title">Saját fiók</h2><p className="muted">Hozzáférésed a gyűjteményhez</p></div></div>
+        <div className="section-heading"><Icon name="person" className="profile-image" /><div><h2 id="account-title">Saját fiók</h2><p className="muted">Hozzáférésed a gyűjteményhez</p></div></div>
         <dl className="account-details"><div><dt>Felhasználónév</dt><dd>{user.username}</dd></div><div><dt>Szerepkör</dt><dd>{role}</dd></div><div><dt>Jogosultságok</dt><dd>{admin ? 'Rekordok és kapcsolatok megtekintése, hozzáadása, szerkesztése és törlése.' : 'Kutatók, találmányok és kapcsolataik megtekintése.'}</dd></div></dl>
         <form method="dialog" className="form-actions"><button className="button primary">Bezárás</button></form>
       </div>
